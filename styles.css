@@ -32,6 +32,11 @@ a {
   text-decoration: none;
 }
 
+h1, h2, h3 {
+  font-family: 'Fredoka', sans-serif;
+  line-height: 1.12;
+}
+
 .site-header {
   background: var(--cream);
   display: flex;
@@ -39,12 +44,7 @@ a {
   justify-content: space-between;
   gap: 24px;
   padding: 18px 6%;
-  border-bottom: 4px solid var(--gold);
-}
-
-.logo-link {
-  display: block;
-  flex-shrink: 0;
+  border-bottom: 5px solid var(--gold);
 }
 
 .site-logo {
@@ -83,20 +83,27 @@ a {
   border-radius: 8px;
 }
 
+/* HERO */
+
 .hero {
-  background: var(--blue);
-  color: var(--white);
-  padding: 90px 9%;
+  background-color: var(--blue);
+  background-image: url("assets/images/patterns/stripesandstars.png");
+  background-size: 260px;
+  background-blend-mode: soft-light;
+  color: white;
+  padding: 85px 9%;
   display: grid;
-  grid-template-columns: 1.2fr 0.8fr;
+  grid-template-columns: 1.1fr 0.9fr;
   align-items: center;
-  gap: 45px;
+  gap: 35px;
   overflow: hidden;
   position: relative;
 }
 
 .hero-copy {
   max-width: 650px;
+  position: relative;
+  z-index: 2;
 }
 
 .eyebrow {
@@ -109,11 +116,6 @@ a {
 
 .hero .eyebrow {
   color: var(--gold);
-}
-
-h1, h2, h3 {
-  font-family: 'Fredoka', sans-serif;
-  line-height: 1.12;
 }
 
 .hero h1 {
@@ -136,8 +138,8 @@ h1, h2, h3 {
 .button {
   display: inline-block;
   padding: 14px 25px;
-  border-radius: 5px;
-  color: var(--white);
+  border-radius: 4px;
+  color: white;
   font-weight: 700;
   font-size: 13px;
   letter-spacing: 1px;
@@ -146,7 +148,7 @@ h1, h2, h3 {
 
 .button:hover {
   transform: translateY(-3px);
-  box-shadow: 4px 5px 0 var(--dark);
+  box-shadow: 5px 5px 0 var(--dark);
 }
 
 .button-red {
@@ -158,74 +160,70 @@ h1, h2, h3 {
 }
 
 .hero-art {
-  min-height: 310px;
-  display: flex;
-  justify-content: center;
-  align-items: center;
+  min-height: 350px;
   position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
-.sunburst {
-  width: 230px;
-  height: 230px;
-  background: var(--orange);
-  color: var(--dark);
-  border: 7px solid var(--gold);
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-  font-family: 'Fredoka', sans-serif;
-  font-size: 38px;
-  font-weight: 700;
-  line-height: 1;
-  transform: rotate(-9deg);
-  box-shadow: 10px 10px 0 rgba(0, 0, 0, 0.15);
+.hero-mountains {
+  position: absolute;
+  width: 95%;
+  max-width: 450px;
+  bottom: 5px;
+  right: 0;
+}
+
+.hero-sun {
+  position: absolute;
+  width: 125px;
+  top: 0;
+  right: 8%;
+  transform: rotate(10deg);
+}
+
+.hero-butterfly {
+  position: absolute;
+  width: 85px;
+  top: 25%;
+  left: 0;
+  transform: rotate(-12deg);
+}
+
+.hero-caterpillar {
+  position: absolute;
+  width: 125px;
+  bottom: 0;
+  left: 5%;
 }
 
 .hero-note {
   position: absolute;
   right: 0;
-  bottom: 0;
+  top: 40%;
   background: var(--gold);
   color: var(--dark);
   padding: 13px 20px;
   font-family: 'Fredoka', sans-serif;
-  font-size: 17px;
+  font-size: 18px;
   line-height: 1.2;
   transform: rotate(5deg);
+  box-shadow: 4px 4px 0 var(--red);
 }
 
-.hero-star {
-  position: absolute;
-  color: var(--gold);
-  font-size: 38px;
-}
-
-.star-one {
-  top: 5px;
-  left: 10%;
-}
-
-.star-two {
-  right: 5%;
-  top: 20%;
-  color: var(--orange);
-}
-
-.star-three {
-  bottom: 15%;
-  left: 5%;
-  color: var(--red);
-}
+/* INTRO STRIP */
 
 .intro-strip {
-  background: var(--gold);
+  background-color: var(--gold);
+  background-image: url("assets/images/patterns/flowers.png");
+  background-size: 180px;
+  background-blend-mode: soft-light;
   color: var(--dark);
   text-align: center;
-  padding: 25px 15px;
+  padding: 27px 55px;
   font-size: 15px;
+  position: relative;
 }
 
 .intro-strip strong {
@@ -234,6 +232,15 @@ h1, h2, h3 {
   font-family: 'Fredoka', sans-serif;
   font-size: 25px;
 }
+
+.strip-flower {
+  position: absolute;
+  width: 55px;
+  right: 7%;
+  top: 15px;
+}
+
+/* GENERAL SECTIONS */
 
 .section {
   padding: 85px 8%;
@@ -269,25 +276,29 @@ h1, h2, h3 {
   color: #666;
 }
 
+/* CATEGORY CARDS */
+
 .category-grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: 18px;
+  gap: 20px;
 }
 
 .category-card {
-  padding: 30px 23px;
-  min-height: 250px;
-  border-radius: 8px;
+  padding: 28px 23px;
+  min-height: 290px;
+  border-radius: 5px;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
   transition: transform 0.2s;
-  border-bottom: 7px solid rgba(0, 0, 0, 0.15);
+  border: 3px solid var(--dark);
+  box-shadow: 6px 7px 0 var(--dark);
 }
 
 .category-card:hover {
-  transform: translateY(-7px) rotate(-1deg);
+  transform: translateY(-7px) rotate(-2deg);
+  box-shadow: 9px 10px 0 var(--dark);
 }
 
 .blue-card {
@@ -310,9 +321,11 @@ h1, h2, h3 {
   color: var(--dark);
 }
 
-.card-icon {
-  font-size: 35px;
-  margin-bottom: 15px;
+.category-art {
+  width: 100px;
+  height: 95px;
+  object-fit: contain;
+  margin-bottom: 12px;
 }
 
 .category-card h3 {
@@ -332,13 +345,18 @@ h1, h2, h3 {
   margin-top: auto;
 }
 
+/* ADVENTURE DIRECTORY FEATURE */
+
 .feature-section {
-  background: #f0e7d5;
+  background-color: #f0e7d5;
+  background-image: url("assets/images/patterns/gingham.png");
+  background-size: 220px;
+  background-blend-mode: soft-light;
   padding: 85px 10%;
   display: grid;
-  grid-template-columns: 1.3fr 0.7fr;
+  grid-template-columns: 1.2fr 0.8fr;
   align-items: center;
-  gap: 50px;
+  gap: 40px;
 }
 
 .feature-copy p:not(.eyebrow) {
@@ -346,48 +364,63 @@ h1, h2, h3 {
   max-width: 600px;
 }
 
-.feature-stamp {
-  width: 230px;
-  height: 230px;
-  background: var(--red);
-  color: white;
-  border: 8px dashed var(--gold);
-  border-radius: 50%;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-  transform: rotate(8deg);
-  margin: auto;
-  font-family: 'Fredoka', sans-serif;
-  font-size: 17px;
+.feature-art {
+  min-height: 280px;
+  position: relative;
 }
 
-.feature-stamp strong {
-  font-size: 55px;
-  color: var(--gold);
-  line-height: 1.2;
+.feature-binoculars {
+  width: 170px;
+  position: absolute;
+  top: 35px;
+  left: 15%;
+  transform: rotate(-12deg);
 }
+
+.feature-compass {
+  width: 105px;
+  position: absolute;
+  right: 0;
+  bottom: 5px;
+  transform: rotate(12deg);
+}
+
+.feature-bird {
+  width: 85px;
+  position: absolute;
+  top: 0;
+  right: 10%;
+}
+
+/* PLANNING */
 
 .planning-section {
-  background: var(--cream);
+  background-color: var(--cream);
+  background-image: url("assets/images/patterns/checkers.png");
+  background-size: 230px;
+  background-blend-mode: soft-light;
 }
 
 .planning-card {
-  max-width: 800px;
+  max-width: 900px;
   margin: auto;
   background: var(--green);
   color: white;
   padding: 30px;
-  border-radius: 8px;
+  border: 3px solid var(--dark);
+  box-shadow: 7px 7px 0 var(--dark);
   display: flex;
   align-items: center;
   gap: 25px;
+  position: relative;
+  overflow: hidden;
 }
 
-.planning-icon {
-  font-size: 55px;
+.planning-art {
+  width: 120px;
+  height: 120px;
+  object-fit: contain;
+  flex-shrink: 0;
 }
 
 .planning-card h3 {
@@ -399,12 +432,22 @@ h1, h2, h3 {
   font-size: 14px;
 }
 
+.planning-snail {
+  width: 90px;
+  align-self: flex-end;
+}
+
+/* ABOUT */
+
 .about-section {
-  background: var(--gold);
+  background-color: var(--gold);
+  background-image: url("assets/images/patterns/stripes.png");
+  background-size: 260px;
+  background-blend-mode: soft-light;
   padding: 85px 10%;
   display: grid;
-  grid-template-columns: 1.3fr 0.7fr;
-  gap: 50px;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: 45px;
   align-items: center;
 }
 
@@ -417,27 +460,37 @@ h1, h2, h3 {
   max-width: 650px;
 }
 
-.about-badge {
-  background: var(--orange);
-  border: 5px solid var(--red);
-  padding: 30px;
-  text-align: center;
-  transform: rotate(3deg);
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  font-family: 'Fredoka', sans-serif;
-  font-size: 20px;
-  color: var(--dark);
+.about-art {
+  min-height: 270px;
+  position: relative;
 }
 
-.about-badge span:last-child {
-  color: var(--red);
-  font-size: 15px;
+.about-mountain {
+  width: 100%;
+  position: absolute;
+  bottom: 0;
+  left: 0;
 }
+
+.about-butterfly {
+  width: 80px;
+  position: absolute;
+  top: 0;
+  right: 10%;
+  transform: rotate(12deg);
+}
+
+.about-bee {
+  display: none;
+}
+
+/* FOOTER */
 
 .site-footer {
-  background: var(--blue);
+  background-color: var(--blue);
+  background-image: url("assets/images/patterns/starbursts.png");
+  background-size: 230px;
+  background-blend-mode: soft-light;
   color: white;
   text-align: center;
   padding: 40px 20px;
@@ -464,6 +517,8 @@ h1, h2, h3 {
   opacity: 0.8;
 }
 
+/* TABLET */
+
 @media (max-width: 950px) {
   .site-header {
     flex-wrap: wrap;
@@ -481,6 +536,8 @@ h1, h2, h3 {
     grid-template-columns: repeat(2, 1fr);
   }
 }
+
+/* MOBILE */
 
 @media (max-width: 650px) {
   .site-header {
@@ -513,22 +570,42 @@ h1, h2, h3 {
 
   .hero {
     grid-template-columns: 1fr;
-    padding: 65px 7%;
+    padding: 60px 7%;
     text-align: center;
   }
 
   .hero-art {
-    min-height: 250px;
+    min-height: 260px;
   }
 
-  .sunburst {
-    width: 190px;
-    height: 190px;
-    font-size: 32px;
+  .hero-mountains {
+    width: 100%;
+  }
+
+  .hero-sun {
+    width: 90px;
+  }
+
+  .hero-butterfly {
+    width: 60px;
+  }
+
+  .hero-caterpillar {
+    width: 95px;
   }
 
   .hero-note {
-    right: 5%;
+    right: 0;
+    top: 40%;
+  }
+
+  .intro-strip {
+    padding: 25px 45px 25px 15px;
+  }
+
+  .strip-flower {
+    width: 35px;
+    right: 3%;
   }
 
   .section {
@@ -540,7 +617,7 @@ h1, h2, h3 {
   }
 
   .category-card {
-    min-height: 210px;
+    min-height: 240px;
   }
 
   .feature-section,
@@ -549,8 +626,21 @@ h1, h2, h3 {
     padding: 60px 7%;
   }
 
+  .feature-art,
+  .about-art {
+    min-height: 220px;
+  }
+
+  .feature-binoculars {
+    width: 140px;
+  }
+
   .planning-card {
     flex-direction: column;
     text-align: center;
+  }
+
+  .planning-snail {
+    align-self: center;
   }
 }
