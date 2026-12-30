@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Find family-friendly parks, hikes, day trips and unexpected adventures across Virginia with S or L Adventures.">
+  <meta name="theme-color" content="#f7efdf">
+  <title>S or L Adventures | Find Your Next Virginia Adventure</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <a class="brand" href="index.html" aria-label="S or L Adventures home">
+      <img src="assets/images/logo.png" alt="S or L Adventures" onerror="this.style.display='none'; this.nextElementSibling.style.display='block'">
+      <span class="brand-fallback">S <i>or</i> L <small>ADVENTURES</small></span>
+    </a>
+    <button class="menu-toggle" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav id="site-nav" class="site-nav" aria-label="Main navigation">
+      <a href="#find">Find an adventure</a>
+      <a href="#explore">Explore</a>
+      <a href="#worth-it">Worth the drive</a>
+      <a href="#journal">The journal</a>
+      <a class="nav-cta" href="#about">Our story</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="eyebrow-star">✳</span> Virginia, with a little more wonder</p>
+        <h1>Less scrolling.<br><span>More exploring.</span></h1>
+        <p class="hero-intro">Real places, big little adventures, and ideas for getting your people out the door and making memories along the way.</p>
+        <a class="button button-dark" href="#find">Find your next adventure <span aria-hidden="true">↗</span></a>
+        <div class="hero-note"><span class="scribble">✳</span> Richmond roots. Virginia adventures.</div>
+      </div>
+      <div class="hero-art" aria-label="Adventure photo collage">
+        <div class="photo photo-main"><img src="https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=1100&q=85" alt="Mountain lake surrounded by green mountains"></div>
+        <div class="photo photo-small"><img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=700&q=85" alt="Sunlit outdoor mountain landscape"></div>
+        <div class="sticker sticker-yellow">GO<br>WANDER!</div>
+        <div class="sticker sticker-pink">MAKE<br>MEMORIES</div>
+        <span class="orbit orbit-one">✳</span><span class="orbit orbit-two">✦</span>
+      </div>
+    </section>
+
+    <section class="ticker" aria-label="Adventure themes">
+      <div>FIND THE FUN <span>✳</span> TAKE THE TRAIL <span>✳</span> MAKE A DAY OF IT <span>✳</span> WORTH THE DRIVE <span>✳</span> FIND THE FUN <span>✳</span></div>
+    </section>
+
+    <section class="section find-section" id="find">
+      <div class="section-heading">
+        <div><p class="eyebrow">Your next day out starts here</p><h2>Where should we <em>go?</em></h2></div>
+        <p>From quick local outings to “let's make a day of it” adventures, find a place that fits your crew.</p>
+      </div>
+      <div class="finder">
+        <label class="search-wrap"><span class="sr-only">Search adventures</span><span aria-hidden="true">⌕</span><input id="search-input" type="search" placeholder="Try waterfalls, playgrounds, easy hikes..."></label>
+        <div class="filter-row" role="group" aria-label="Filter adventures by type">
+          <button class="filter-chip active" data-filter="all">Everything</button>
+          <button class="filter-chip" data-filter="parks">Parks</button>
+          <button class="filter-chip" data-filter="hikes">Hikes & trails</button>
+          <button class="filter-chip" data-filter="indoor">Indoor fun</button>
+          <button class="filter-chip" data-filter="day-trips">Day trips</button>
+        </div>
+      </div>
+      <div class="card-grid" id="adventure-grid" aria-live="polite"></div>
+      <p class="empty-state" id="empty-state" hidden>No adventures match that search yet. Try another word or category.</p>
+      <div class="centered"><a class="text-link" href="#journal">More ideas in the adventure journal <span>↗</span></a></div>
+    </section>
+
+    <section class="color-band" id="explore">
+      <div class="color-band-inner">
+        <p class="eyebrow">Pick your kind of adventure</p>
+        <h2>Big adventure energy.<br><em>Any size day.</em></h2>
+        <div class="category-grid">
+          <a class="category-card cat-coral" href="#find" data-jump-filter="parks"><span>01 / OUTSIDE</span><strong>Parks &<br>playgrounds</strong><b>↗</b></a>
+          <a class="category-card cat-blue" href="#find" data-jump-filter="hikes"><span>02 / GET MOVING</span><strong>Trails &<br>tiny hikes</strong><b>↗</b></a>
+          <a class="category-card cat-lime" href="#find" data-jump-filter="indoor"><span>03 / RAIN OR SHINE</span><strong>Indoor<br>adventures</strong><b>↗</b></a>
+          <a class="category-card cat-lilac" href="#find" data-jump-filter="day-trips"><span>04 / ROAD TRIP</span><strong>Worth the<br>drive</strong><b>↗</b></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section drive-section" id="worth-it">
+      <div class="drive-image"><img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1100&q=85" alt="Dramatic mountain peaks"></div>
+      <div class="drive-copy"><p class="eyebrow">A little farther. A lot of fun.</p><h2>Some days are<br><em>worth the drive.</em></h2><p>Road-trip-worthy spots, memorable stops, and places that make you glad you packed the snacks.</p><a class="button button-light" href="#find" data-jump-filter="day-trips">Explore day trips <span>↗</span></a></div>
+    </section>
+
+    <section class="section journal-section" id="journal">
+      <div class="section-heading"><div><p class="eyebrow">Field notes from our family</p><h2>The adventure <em>journal.</em></h2></div><p>Honest recaps, helpful details, and the little things we think are worth knowing before you go.</p></div>
+      <div class="journal-grid">
+        <article class="journal-card journal-feature"><img src="https://images.unsplash.com/photo-1472396961693-142e6e269027?auto=format&fit=crop&w=1100&q=85" alt="Deer in a sunlit forest"><div><span class="post-type">OUTDOOR DAYS</span><h3>Our kind of outside: a day worth remembering</h3><p>Real-life notes for planning a little time outdoors.</p><a href="#about" class="text-link">Read the story ↗</a></div></article>
+        <article class="journal-card journal-simple"><span class="post-number">01</span><span class="post-type">THE SHORT LIST</span><h3>Making the most of a free afternoon</h3><a href="#find" class="text-link">Find an idea ↗</a></article>
+        <article class="journal-card journal-simple journal-yellow"><span class="post-number">02</span><span class="post-type">WORTH THE DRIVE</span><h3>Pack the snacks. Take the scenic route.</h3><a href="#worth-it" class="text-link">Get inspired ↗</a></article>
+      </div>
+    </section>
+
+    <section class="about-strip" id="about">
+      <div class="about-doodle">✳</div><div><p class="eyebrow">Hey, adventure people!</p><h2>We're S or L.<br><em>And we're here for more.</em></h2><p>More parks. More trails. More unexpected stops. More laughing until everyone is tired on the ride home. We're sharing the places we actually visit and the details we'd want to know before going.</p></div><a class="button button-dark" href="about.html">A little about us ↗</a>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <a class="footer-brand" href="index.html">S <i>or</i> L <small>ADVENTURES</small></a>
+    <p>Find the fun. Make the memories. Go explore Virginia.</p>
+    <div class="footer-links"><a href="#find">Find an adventure</a><a href="#journal">Journal</a><a href="#about">Our story</a></div>
+    <small>© <span id="year"></span> S or L Adventures</small>
+  </footer>
+</body>
+</html>
