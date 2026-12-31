@@ -79,11 +79,17 @@ async function loadAdventureDirectory() {
 // SEARCH AND CATEGORY FILTERS
 
 if (searchInput) {
-  searchInput.addEventListener("input", renderAdventureDirectory);
+  searchInput.addEventListener("input", () => {
+    alert("Search is working!");
+    renderAdventureDirectory();
+  });
 }
 
 if (categoryFilter) {
-  categoryFilter.addEventListener("change", renderAdventureDirectory);
+  categoryFilter.addEventListener("change", () => {
+    alert("Category filter is working!");
+    renderAdventureDirectory();
+  });
 }
 
 // DISPLAY FILTERED ADVENTURES
