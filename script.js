@@ -24,9 +24,13 @@ const SHEET_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vT_X4soMuxkT8
 
 let allAdventures = [];
 
-async function loadAdventureDirectory() {
-  const directory = document.getElementById("adventure-list");
+const directory = document.getElementById("adventure-list");
+const searchInput = document.getElementById("adventure-search");
+const categoryFilter = document.getElementById("category-filter");
 
+// LOAD ADVENTURES
+
+async function loadAdventureDirectory() {
   if (!directory) return;
 
   try {
@@ -61,57 +65,8 @@ async function loadAdventureDirectory() {
         item.Publish?.trim().toLowerCase() === "yes"
       );
 
-    if (allAdventures.length === 0) {
-      directory.innerHTML =
-        '<p class="directory-empty">New adventures are coming soon!</p>';
-      return;
-    }
-
-    directory.innerHTML = allAdventures.map((item, index) => {
-      const photos = getPhotos(item["Photo Links"]);
-
-      const photo = photos.length
-        ? photos[0]
-        : "assets/images/clipart/camper.png";
-
-      const location = [item.City, item.Region]
-        .filter(Boolean)
-        .join(", ");
-
-      return `
-        <article class="adventure-card">
-          <img
-            src="${escapeHTML(photo)}"
-            alt="${escapeHTML(item["Place Name"])}"
-            loading="lazy"
-          >
-
-          <div class="adventure-card-content">
-            <span class="adventure-card-category">
-              ${escapeHTML(item.Category)}
-            </span>
-
-            <h3>${escapeHTML(item["Place Name"])}</h3>
-
-            <p class="adventure-card-location">
-              ${escapeHTML(location)}
-            </p>
-
-            <p>${escapeHTML(item.Description)}</p>
-
-            <a
-              class="adventure-card-link"
-              href="#adventure-details"
-              data-adventure-index="${index}"
-            >
-              EXPLORE THIS ADVENTURE →
-            </a>
-          </div>
-        </article>
-      `;
-    }).join("");
-
     createAdventureModal();
+    renderAdventureDirectory();
 
   } catch (error) {
     console.error("Adventure directory error:", error);
@@ -119,6 +74,100 @@ async function loadAdventureDirectory() {
     directory.innerHTML =
       '<p class="directory-empty">Our adventures are taking a little detour. Please check back soon!</p>';
   }
+}
+
+// SEARCH AND CATEGORY FILTERS
+
+if (searchInput) {
+  searchInput.addEventListener("input", renderAdventureDirectory);
+}
+
+if (categoryFilter) {
+  categoryFilter.addEventListener("change", renderAdventureDirectory);
+}
+
+// DISPLAY FILTERED ADVENTURES
+
+function renderAdventureDirectory() {
+  if (!directory) return;
+
+  const searchTerm = searchInput
+    ? searchInput.value.trim().toLowerCase()
+    : "";
+
+  const selectedCategory = categoryFilter
+    ? categoryFilter.value
+    : "";
+
+  const filteredAdventures = allAdventures
+    .map((item, index) => ({ item, index }))
+    .filter(({ item }) => {
+      const matchesSearch = [
+        item["Place Name"],
+        item.Category,
+        item.City,
+        item.Region,
+        item.Description
+      ]
+        .join(" ")
+        .toLowerCase()
+        .includes(searchTerm);
+
+      const matchesCategory =
+        !selectedCategory || item.Category === selectedCategory;
+
+      return matchesSearch && matchesCategory;
+    });
+
+  if (filteredAdventures.length === 0) {
+    directory.innerHTML =
+      '<p class="directory-empty">No adventures found. Try another search or category!</p>';
+    return;
+  }
+
+  directory.innerHTML = filteredAdventures.map(({ item, index }) => {
+    const photos = getPhotos(item["Photo Links"]);
+
+    const photo = photos.length
+      ? photos[0]
+      : "assets/images/clipart/camper.png";
+
+    const location = [item.City, item.Region]
+      .filter(Boolean)
+      .join(", ");
+
+    return `
+      <article class="adventure-card">
+        <img
+          src="${escapeHTML(photo)}"
+          alt="${escapeHTML(item["Place Name"])}"
+          loading="lazy"
+        >
+
+        <div class="adventure-card-content">
+          <span class="adventure-card-category">
+            ${escapeHTML(item.Category)}
+          </span>
+
+          <h3>${escapeHTML(item["Place Name"])}</h3>
+
+          <p class="adventure-card-location">
+            ${escapeHTML(location)}
+          </p>
+
+          <p>${escapeHTML(item.Description)}</p>
+
+          <a
+            class="adventure-card-link"
+            href="#adventure-details"
+            data-adventure-index="${index}"
+          >
+            EXPLORE THIS ADVENTURE →
+          </a>
+        </div>
+      </article>
+    `;
+  }).join("");
 }
 
 // PHOTO LINKS
@@ -131,16 +180,16 @@ function getPhotos(value) {
     .map(photo => {
       let cleaned = photo.trim();
 
-      // Support links formatted as [photo name](URL)
       const markdownMatch = cleaned.match(/\]\((.*?)\)/);
 
       if (markdownMatch) {
         cleaned = markdownMatch[1];
       }
 
-      // Convert GitHub file links to direct image links
-      if (cleaned.includes("github.com") &&
-          cleaned.includes("/blob/")) {
+      if (
+        cleaned.includes("github.com") &&
+        cleaned.includes("/blob/")
+      ) {
         cleaned = cleaned
           .replace("github.com/", "raw.githubusercontent.com/")
           .replace("/blob/", "/");
@@ -151,7 +200,7 @@ function getPhotos(value) {
     .filter(Boolean);
 }
 
-// CREATE THE ADVENTURE DETAIL WINDOW
+// CREATE DETAIL WINDOW
 
 function createAdventureModal() {
   if (document.getElementById("adventure-modal")) return;
@@ -182,9 +231,8 @@ function createAdventureModal() {
 
   document.body.appendChild(modal);
 
-  const closeButton = modal.querySelector(".modal-close");
-
-  closeButton.addEventListener("click", closeAdventureModal);
+  modal.querySelector(".modal-close")
+    .addEventListener("click", closeAdventureModal);
 
   modal.addEventListener("click", event => {
     if (event.target === modal) {
@@ -199,9 +247,7 @@ function createAdventureModal() {
   });
 }
 
-// OPEN AN ADVENTURE
-
-const directory = document.getElementById("adventure-list");
+// OPEN DETAIL WINDOW
 
 if (directory) {
   directory.addEventListener("click", event => {
@@ -351,7 +397,7 @@ function openAdventureModal(item) {
   modal.querySelector(".modal-close").focus();
 }
 
-// CLOSE THE ADVENTURE WINDOW
+// CLOSE DETAIL WINDOW
 
 function closeAdventureModal() {
   const modal = document.getElementById("adventure-modal");
@@ -362,7 +408,7 @@ function closeAdventureModal() {
   document.body.classList.remove("modal-open");
 }
 
-// FORMAT LIST ITEMS
+// FORMAT LISTS
 
 function makeList(value) {
   if (!value) return [];
@@ -447,6 +493,6 @@ function escapeHTML(value) {
   })[char]);
 }
 
-// LOAD THE DIRECTORY
+// START THE DIRECTORY
 
 loadAdventureDirectory();
