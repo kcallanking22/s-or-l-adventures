@@ -2,6 +2,8 @@
 const menuToggle = document.querySelector(".menu-toggle");
 const mainNav = document.querySelector(".main-nav");
 
+// MOBILE NAVIGATION
+
 if (menuToggle && mainNav) {
   menuToggle.addEventListener("click", () => {
     const isOpen = mainNav.classList.toggle("open");
@@ -36,17 +38,28 @@ async function loadAdventureDirectory() {
 
     const csvText = await response.text();
     const rows = parseCSV(csvText);
+
+    if (rows.length < 2) {
+      directory.innerHTML =
+        '<p class="directory-empty">New adventures are coming soon!</p>';
+      return;
+    }
+
     const headers = rows.shift().map(header => header.trim());
 
     allAdventures = rows
       .map(row => {
         const item = {};
+
         headers.forEach((header, index) => {
           item[header] = row[index] || "";
         });
+
         return item;
       })
-      .filter(item => item.Publish?.trim().toLowerCase() === "yes");
+      .filter(item =>
+        item.Publish?.trim().toLowerCase() === "yes"
+      );
 
     if (allAdventures.length === 0) {
       directory.innerHTML =
@@ -55,7 +68,8 @@ async function loadAdventureDirectory() {
     }
 
     directory.innerHTML = allAdventures.map((item, index) => {
-      const photos = getPhotos(item);
+      const photos = getPhotos(item["Photo Links"]);
+
       const photo = photos.length
         ? photos[0]
         : "assets/images/clipart/camper.png";
@@ -69,6 +83,7 @@ async function loadAdventureDirectory() {
           <img
             src="${escapeHTML(photo)}"
             alt="${escapeHTML(item["Place Name"])}"
+            loading="lazy"
           >
 
           <div class="adventure-card-content">
@@ -100,21 +115,43 @@ async function loadAdventureDirectory() {
 
   } catch (error) {
     console.error("Adventure directory error:", error);
+
     directory.innerHTML =
       '<p class="directory-empty">Our adventures are taking a little detour. Please check back soon!</p>';
   }
 }
 
-// GET ALL PHOTOS FOR AN ADVENTURE
+// PHOTO LINKS
 
-function getPhotos(item) {
-  return (item["Photo Links"] || "")
-    .split(/[\n,]+/)
-    .map(photo => photo.trim())
+function getPhotos(value) {
+  if (!value) return [];
+
+  return value
+    .split(/[\n,;]+/)
+    .map(photo => {
+      let cleaned = photo.trim();
+
+      // Support links formatted as [photo name](URL)
+      const markdownMatch = cleaned.match(/\]\((.*?)\)/);
+
+      if (markdownMatch) {
+        cleaned = markdownMatch[1];
+      }
+
+      // Convert GitHub file links to direct image links
+      if (cleaned.includes("github.com") &&
+          cleaned.includes("/blob/")) {
+        cleaned = cleaned
+          .replace("github.com/", "raw.githubusercontent.com/")
+          .replace("/blob/", "/");
+      }
+
+      return cleaned;
+    })
     .filter(Boolean);
 }
 
-// CREATE THE DETAIL WINDOW
+// CREATE THE ADVENTURE DETAIL WINDOW
 
 function createAdventureModal() {
   if (document.getElementById("adventure-modal")) return;
@@ -123,39 +160,46 @@ function createAdventureModal() {
 
   modal.id = "adventure-modal";
   modal.className = "adventure-modal";
-  modal.setAttribute("aria-hidden", "true");
 
   modal.innerHTML = `
-    <div class="adventure-modal-content" role="dialog" aria-modal="true" aria-labelledby="modal-title">
-
-      <button class="modal-close" aria-label="Close adventure details">
+    <div
+      class="adventure-modal-content"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="modal-title"
+    >
+      <button
+        class="modal-close"
+        type="button"
+        aria-label="Close adventure details"
+      >
         &times;
       </button>
 
-      <div id="modal-body"></div>
-
+      <div id="modal-content"></div>
     </div>
   `;
 
   document.body.appendChild(modal);
 
+  const closeButton = modal.querySelector(".modal-close");
+
+  closeButton.addEventListener("click", closeAdventureModal);
+
   modal.addEventListener("click", event => {
-    if (
-      event.target === modal ||
-      event.target.closest(".modal-close")
-    ) {
+    if (event.target === modal) {
       closeAdventureModal();
     }
   });
 
   document.addEventListener("keydown", event => {
-    if (event.key === "Escape") {
+    if (event.key === "Escape" && modal.classList.contains("open")) {
       closeAdventureModal();
     }
   });
 }
 
-// OPEN THE SELECTED ADVENTURE
+// OPEN AN ADVENTURE
 
 const directory = document.getElementById("adventure-list");
 
@@ -170,31 +214,34 @@ if (directory) {
     const index = Number(link.dataset.adventureIndex);
     const adventure = allAdventures[index];
 
-    if (adventure) {
-      openAdventureModal(adventure);
-    }
+    if (!adventure) return;
+
+    openAdventureModal(adventure);
   });
 }
 
 function openAdventureModal(item) {
   const modal = document.getElementById("adventure-modal");
-  const body = document.getElementById("modal-body");
+  const content = document.getElementById("modal-content");
 
-  if (!modal || !body) return;
+  if (!modal || !content) return;
 
-  const photos = getPhotos(item);
+  const photos = getPhotos(item["Photo Links"]);
 
   const location = [item.City, item.Region]
     .filter(Boolean)
     .join(", ");
 
-  const photoGallery = photos.length
+  const highlights = makeList(item.Highlights);
+  const tips = makeList(item["Tips for Families"]);
+
+  const gallery = photos.length
     ? `
       <div class="modal-photo-gallery">
-        ${photos.map((photo, index) => `
+        ${photos.map(photo => `
           <img
             src="${escapeHTML(photo)}"
-            alt="${escapeHTML(item["Place Name"])} photo ${index + 1}"
+            alt="${escapeHTML(item["Place Name"])}"
             loading="lazy"
           >
         `).join("")}
@@ -202,14 +249,11 @@ function openAdventureModal(item) {
     `
     : "";
 
-  const highlights = makeList(item.Highlights);
-  const tips = makeList(item["Tips for Families"]);
-
-  const website = safeWebsite(item.Website);
-
-  body.innerHTML = `
+  content.innerHTML = `
     <div class="modal-heading">
-      <p class="eyebrow">${escapeHTML(item.Category)}</p>
+      <span class="adventure-card-category">
+        ${escapeHTML(item.Category)}
+      </span>
 
       <h2 id="modal-title">
         ${escapeHTML(item["Place Name"])}
@@ -220,42 +264,79 @@ function openAdventureModal(item) {
       </p>
     </div>
 
-    ${photoGallery}
+    ${gallery}
 
     <div class="modal-information">
 
-      ${makeSection("About This Adventure", item.Description)}
-
-      ${makeSection("Our Experience", item["Our Experience"])}
-
-      ${highlights ? `
+      ${item.Description ? `
         <section class="modal-section">
-          <h3>Adventure Highlights</h3>
-          <ul>${highlights}</ul>
+          <h3>About This Adventure</h3>
+          <p>${escapeHTML(item.Description)}</p>
         </section>
       ` : ""}
 
-      ${tips ? `
+      ${item["Our Experience"] ? `
+        <section class="modal-section">
+          <h3>Our Experience</h3>
+          <p>${escapeHTML(item["Our Experience"])}</p>
+        </section>
+      ` : ""}
+
+      ${highlights.length ? `
+        <section class="modal-section">
+          <h3>Adventure Highlights</h3>
+          <ul>
+            ${highlights.map(highlight =>
+              `<li>${escapeHTML(highlight)}</li>`
+            ).join("")}
+          </ul>
+        </section>
+      ` : ""}
+
+      ${tips.length ? `
         <section class="modal-section">
           <h3>Tips for Families</h3>
-          <ul>${tips}</ul>
+          <ul>
+            ${tips.map(tip =>
+              `<li>${escapeHTML(tip)}</li>`
+            ).join("")}
+          </ul>
         </section>
       ` : ""}
 
       <section class="modal-details">
         <h3>Good to Know</h3>
 
-        ${detailRow("Category", item.Category)}
-        ${detailRow("Location", location)}
-        ${detailRow("Address", item.Address)}
-        ${detailRow("Cost", item.Cost)}
-        ${detailRow("Age Range", item["Age Range"])}
+        ${item.Address ? `
+          <p class="modal-detail-row">
+            <strong>Address:</strong>
+            ${escapeHTML(item.Address)}
+          </p>
+        ` : ""}
 
-        ${website ? `
+        ${item.Cost ? `
+          <p class="modal-detail-row">
+            <strong>Cost:</strong>
+            ${escapeHTML(item.Cost)}
+          </p>
+        ` : ""}
+
+        ${item["Age Range"] ? `
+          <p class="modal-detail-row">
+            <strong>Age Range:</strong>
+            ${escapeHTML(item["Age Range"])}
+          </p>
+        ` : ""}
+
+        ${item.Website ? `
           <p class="modal-detail-row">
             <strong>Website:</strong>
-            <a href="${escapeHTML(website)}" target="_blank" rel="noopener noreferrer">
-              Visit Official Website ↗
+            <a
+              href="${escapeHTML(safeWebsite(item.Website))}"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Visit Website
             </a>
           </p>
         ` : ""}
@@ -265,11 +346,12 @@ function openAdventureModal(item) {
   `;
 
   modal.classList.add("open");
-  modal.setAttribute("aria-hidden", "false");
   document.body.classList.add("modal-open");
 
   modal.querySelector(".modal-close").focus();
 }
+
+// CLOSE THE ADVENTURE WINDOW
 
 function closeAdventureModal() {
   const modal = document.getElementById("adventure-modal");
@@ -277,66 +359,35 @@ function closeAdventureModal() {
   if (!modal) return;
 
   modal.classList.remove("open");
-  modal.setAttribute("aria-hidden", "true");
   document.body.classList.remove("modal-open");
 }
 
-function makeSection(title, content) {
-  if (!content || !content.trim()) return "";
+// FORMAT LIST ITEMS
 
-  return `
-    <section class="modal-section">
-      <h3>${escapeHTML(title)}</h3>
-      <p>${escapeHTML(content)}</p>
-    </section>
-  `;
-}
+function makeList(value) {
+  if (!value) return [];
 
-function makeList(content) {
-  if (!content || !content.trim()) return "";
-
-  return content
-    .split(/\n|;/)
+  return value
+    .split(/[\n;]+/)
     .map(item => item.trim())
-    .filter(Boolean)
-    .map(item => `<li>${escapeHTML(item.replace(/^[-•]\s*/, ""))}</li>`)
-    .join("");
+    .filter(Boolean);
 }
 
-function detailRow(label, value) {
-  if (!value || !value.trim()) return "";
-
-  return `
-    <p class="modal-detail-row">
-      <strong>${escapeHTML(label)}:</strong>
-      ${escapeHTML(value)}
-    </p>
-  `;
-}
+// FORMAT WEBSITE LINKS
 
 function safeWebsite(value) {
-  if (!value || !value.trim()) return "";
+  const website = String(value || "").trim();
 
-  let url = value.trim();
+  if (!website) return "";
 
-  if (!/^https?:\/\//i.test(url)) {
-    url = "https://" + url;
+  if (/^https?:\/\//i.test(website)) {
+    return website;
   }
 
-  try {
-    const parsed = new URL(url);
-
-    if (parsed.protocol !== "https:" && parsed.protocol !== "http:") {
-      return "";
-    }
-
-    return parsed.href;
-  } catch {
-    return "";
-  }
+  return "https://" + website;
 }
 
-// CSV READER
+// CSV PARSER
 
 function parseCSV(text) {
   const rows = [];
@@ -356,8 +407,12 @@ function parseCSV(text) {
     } else if (char === "," && !insideQuotes) {
       row.push(value);
       value = "";
-    } else if ((char === "\n" || char === "\r") && !insideQuotes) {
+    } else if (
+      (char === "\n" || char === "\r") &&
+      !insideQuotes
+    ) {
       if (char === "\r" && next === "\n") i++;
+
       row.push(value);
 
       if (row.some(cell => cell.trim() !== "")) {
@@ -380,7 +435,7 @@ function parseCSV(text) {
   return rows;
 }
 
-// PROTECT TEXT INSERTED INTO HTML
+// PROTECT HTML CONTENT
 
 function escapeHTML(value) {
   return String(value || "").replace(/[&<>"']/g, char => ({
@@ -391,5 +446,7 @@ function escapeHTML(value) {
     "'": "&#39;"
   })[char]);
 }
+
+// LOAD THE DIRECTORY
 
 loadAdventureDirectory();
