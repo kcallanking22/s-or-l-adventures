@@ -100,6 +100,7 @@
     </section>
 
 
+
 <section class="directory-section" id="directory">
   <div class="section-heading">
     <p class="eyebrow">THE ADVENTURE DIRECTORY</p>
@@ -107,10 +108,30 @@
     <p>Real places, real experiences, and ideas for your next family outing.</p>
   </div>
 
+  <div class="directory-filters">
+    <input
+      type="search"
+      id="adventure-search"
+      placeholder="Search adventures..."
+      aria-label="Search adventures"
+    >
+
+    <select id="category-filter" aria-label="Filter by category">
+      <option value="">All Adventures</option>
+      <option value="Parks & Playgrounds">Parks & Playgrounds</option>
+      <option value="Hiking & Trails">Hiking & Trails</option>
+      <option value="Indoor Adventures">Indoor Adventures</option>
+      <option value="Day Trips">Day Trips</option>
+      <option value="Attractions & Experiences">Attractions & Experiences</option>
+      <option value="Seasonal Adventures">Seasonal Adventures</option>
+    </select>
+  </div>
+
   <div id="adventure-list" class="adventure-grid">
     <p class="directory-loading">Loading our adventures...</p>
   </div>
 </section>
+
 
 
     <section class="section planning-section" id="plan">
